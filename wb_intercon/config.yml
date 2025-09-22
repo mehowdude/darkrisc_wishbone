@@ -1,0 +1,30 @@
+vlnv: optional_vendor_name:an_optional_library_name:example_intercon:0
+parameters:
+  endian: little
+  hosts:
+    core_0:
+      devices: [slave_0, slave_1, slave_2, slave_3]
+    core_1:
+      devices: [slave_0, slave_1, slave_2, slave_3]
+    core_2:
+      devices: [slave_2, slave_3, slave_4, slave_5]
+        
+  devices:
+    slave_0:  # core_0 memory
+      offset : 0x00000000
+      size   : 0x01000000
+    slave_1:  # core_1 memory
+      offset : 0x10000000
+      size   : 0x01000000
+    slave_2:  # shared device_0
+      offset : 0x20000000
+      size   : 0x01000000
+    slave_3:  # shared device_1
+      offset : 0x30000000
+      size   : 0x01000000
+    slave_4:   # exlusive device_0 for front-end
+      offset : 0x00000000
+      size   : 0x01000000
+    slave_5:  # exlusive device_1 for front-end
+      offset : 0x10000000
+      size   : 0x01000000
